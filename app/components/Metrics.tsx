@@ -15,8 +15,8 @@ export default function Metrics() {
         </div>
         <div className="glass-panel p-5 rounded-sm border border-lab-border">
           <div className="text-lab-muted font-mono text-xs uppercase mb-2">Formation Clé</div>
-          <div className="text-xl font-bold text-lab-terminal mt-1">Dev Web & Mobile</div>
-          <div className="text-sm text-lab-text">Niveau 5 (Bac+2) - CRP Mulhouse</div>
+          <div className="text-xl font-bold text-lab-terminal mt-1">Concepteur Développeur d&apos;Applications</div>
+          <div className="text-sm text-lab-text">Niveau 6 (Bac+3) - ESRP Millau, 2026-2028</div>
         </div>
         <div className="glass-panel p-5 rounded-sm border border-lab-border">
           <div className="text-lab-muted font-mono text-xs uppercase mb-2">Vision IT</div>

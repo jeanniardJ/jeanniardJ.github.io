@@ -7,7 +7,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['welcome', 'skills', 'methodology', 'projects', 'contact'];
+      const sections = ['welcome', 'formations', 'skills', 'methodology', 'projects', 'contact'];
       const scrollPosition = window.scrollY + 100; // offset pour le header
 
       for (const section of sections) {
@@ -43,10 +43,11 @@ export default function Header() {
 
         <nav className="hidden md:flex gap-8 text-xs font-mono text-lab-muted">
           <a href="#welcome" className="hover:text-lab-primary transition-colors flex items-center gap-2 group"><span className={`transition-colors ${isActive('welcome') ? 'text-lab-cyan' : 'text-lab-border group-hover:text-lab-cyan'}`}>00.</span> ACCUEIL</a>
-          <a href="#skills" className="hover:text-lab-primary transition-colors flex items-center gap-2 group"><span className={`transition-colors ${isActive('skills') ? 'text-lab-cyan' : 'text-lab-border group-hover:text-lab-cyan'}`}>01.</span> COMPÉTENCES</a>
-          <a href="#methodology" className="hover:text-lab-primary transition-colors flex items-center gap-2 group"><span className={`transition-colors ${isActive('methodology') ? 'text-lab-cyan' : 'text-lab-border group-hover:text-lab-cyan'}`}>02.</span> MÉTHODE</a>
-          <a href="#projects" className="hover:text-lab-primary transition-colors flex items-center gap-2 group"><span className={`transition-colors ${isActive('projects') ? 'text-lab-cyan' : 'text-lab-border group-hover:text-lab-cyan'}`}>03.</span> PROJETS</a>
-          <a href="#contact" className="hover:text-lab-primary transition-colors flex items-center gap-2 group"><span className={`transition-colors ${isActive('contact') ? 'text-lab-cyan' : 'text-lab-border group-hover:text-lab-cyan'}`}>04.</span> CONTACT</a>
+          <a href="#formations" className="hover:text-lab-primary transition-colors flex items-center gap-2 group"><span className={`transition-colors ${isActive('formations') ? 'text-lab-cyan' : 'text-lab-border group-hover:text-lab-cyan'}`}>01.</span> FORMATION</a>
+          <a href="#skills" className="hover:text-lab-primary transition-colors flex items-center gap-2 group"><span className={`transition-colors ${isActive('skills') ? 'text-lab-cyan' : 'text-lab-border group-hover:text-lab-cyan'}`}>02.</span> COMPÉTENCES</a>
+          <a href="#methodology" className="hover:text-lab-primary transition-colors flex items-center gap-2 group"><span className={`transition-colors ${isActive('methodology') ? 'text-lab-cyan' : 'text-lab-border group-hover:text-lab-cyan'}`}>03.</span> MÉTHODE</a>
+          <a href="#projects" className="hover:text-lab-primary transition-colors flex items-center gap-2 group"><span className={`transition-colors ${isActive('projects') ? 'text-lab-cyan' : 'text-lab-border group-hover:text-lab-cyan'}`}>04.</span> PROJETS</a>
+          <a href="#contact" className="hover:text-lab-primary transition-colors flex items-center gap-2 group"><span className={`transition-colors ${isActive('contact') ? 'text-lab-cyan' : 'text-lab-border group-hover:text-lab-cyan'}`}>05.</span> CONTACT</a>
         </nav>
 
         <div className="flex items-center gap-3 px-3 py-1.5 border border-lab-border bg-lab-panel rounded-sm">

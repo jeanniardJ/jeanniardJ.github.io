@@ -4,6 +4,7 @@ import Footer from "./components/Footer";
 import Welcome from "./components/Welcome";
 import Metrics from "./components/Metrics";
 import Skills from "./components/Skills";
+import Formations from "./components/Formations";
 import Methodology from "./components/Methodology";
 import SoftSkills from "./components/SoftSkills";
 import Projects from "./components/Projects";
@@ -16,6 +17,7 @@ export default function Home() {
       <main className="pt-24 pb-20 px-4 max-w-7xl mx-auto relative z-10">
         <Welcome />
         <Metrics />
+        <Formations />
         <Skills />
         <Methodology />
         <SoftSkills />

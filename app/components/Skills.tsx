@@ -5,7 +5,8 @@ export default function Skills() {
   const backendSkills = [
     { name: 'PHP & Symfony (Architecture MVC)', percentage: 95 },
     { name: 'SQL (PostgreSql / MariaDb)', percentage: 90 },
-    { name: 'C# / C++ (Notions/Outils spécifiques)', percentage: 60 },
+    { name: 'C# / .NET (MVC, MVVM, API REST)', percentage: 75 },
+    { name: 'C++ (notions)', percentage: 50 },
   ];
 
   const frontendSkills = [
