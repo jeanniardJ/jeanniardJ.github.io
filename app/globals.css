@@ -114,18 +114,3 @@
   text-shadow: 0 0 5px #00ff88, 0 0 10px rgba(0, 255, 136, 0.3);
   color: #00ff88;
 }
-
-/* Custom Progress Bar (Vertical/Horizontal) */
-.progress-container {
-  background: #1a2332;
-  border: 1px solid #1a2332;
-  overflow: hidden;
-  border-radius: 2px;
-}
-
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #00c6ff, #00ff88);
-  transition: width 1s ease-out;
-  box-shadow: 0 0 5px #00ff88;
-}

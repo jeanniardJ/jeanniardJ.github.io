@@ -227,7 +227,7 @@ export default function SecretTerminal({ onClose }: { onClose: () => void }) {
           <ul className="space-y-1">
             {[...BACKEND_SKILLS, ...FRONTEND_SKILLS].map((skill) => (
               <li key={skill.name}>
-                <span className="text-lab-terminal">{String(skill.percentage).padStart(3, ' ')} %</span> {skill.name}
+                <span className="text-lab-terminal">{skill.level.padEnd(8, ' ')}</span> {skill.name}
               </li>
             ))}
             <li className="text-lab-muted">Outils : {DEVOPS_TOOLS.join(', ')}</li>

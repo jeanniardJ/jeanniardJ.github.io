@@ -1,26 +1,60 @@
 import React from 'react';
 import { Server, Layers, Settings2 } from 'lucide-react';
 
-export const BACKEND_SKILLS = [
-  { name: 'PHP & Symfony (Architecture MVC)', percentage: 95 },
-  { name: 'SQL (PostgreSql / MariaDb)', percentage: 90 },
-  { name: 'C# / .NET (MVC, MVVM, API REST)', percentage: 75 },
-  { name: 'C++ (notions)', percentage: 50 },
+export type SkillLevel = 'Maîtrisé' | 'Pratiqué' | 'Notions';
+
+export interface Skill {
+  name: string;
+  level: SkillLevel;
+  /** Projets du portfolio où la compétence est utilisée */
+  usedIn?: string;
+}
+
+export const BACKEND_SKILLS: Skill[] = [
+  { name: 'PHP & Symfony (Architecture MVC)', level: 'Maîtrisé', usedIn: 'JJA DEV LABS' },
+  { name: 'SQL (PostgreSQL / MariaDB)', level: 'Maîtrisé', usedIn: 'DomusLab, JJA DEV LABS' },
+  { name: 'C# / .NET (MVC, MVVM, API REST)', level: 'Pratiqué', usedIn: 'DomusLab' },
+  { name: 'C++', level: 'Notions' },
 ];
 
-export const FRONTEND_SKILLS = [
-  { name: 'Javascript Vanilla & ES6+', percentage: 85 },
-  { name: 'React / Twig (Templating)', percentage: 80 },
-  { name: 'HTML / CSS / Webpack', percentage: 92 },
+export const FRONTEND_SKILLS: Skill[] = [
+  { name: 'HTML / CSS (Tailwind CSS)', level: 'Maîtrisé', usedIn: 'JJA DEV LABS, ce portfolio' },
+  { name: 'JavaScript Vanilla & ES6+', level: 'Pratiqué', usedIn: 'JJA DEV LABS' },
+  { name: 'React / Twig (Templating)', level: 'Pratiqué', usedIn: 'ce portfolio, JJA DEV LABS' },
 ];
 
 export const DEVOPS_TOOLS = [
   'Docker & Vmware Esxi',
+  'Webpack',
   'Git / GitHub & CI/CD',
   'Agile / Kanban / Scrum',
   'Réseaux Cisco / Systèmes Ubuntu',
   'Bash / Scripting',
 ];
+
+const LEVEL_STYLES: Record<SkillLevel, string> = {
+  Maîtrisé: 'border-lab-terminal/60 bg-lab-terminal/10 text-lab-terminal',
+  Pratiqué: 'border-lab-cyan/60 bg-lab-cyan/10 text-lab-cyan',
+  Notions: 'border-lab-muted/60 bg-lab-muted/10 text-lab-text',
+};
+
+function SkillList({ skills }: { skills: Skill[] }) {
+  return (
+    <ul className="divide-y divide-lab-border/60">
+      {skills.map(({ name, level, usedIn }) => (
+        <li key={name} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="font-mono text-sm text-lab-text">{name}</p>
+            {usedIn && <p className="mt-1 text-xs text-lab-muted">Utilisé dans {usedIn}</p>}
+          </div>
+          <span className={`shrink-0 px-2 py-0.5 border rounded-sm font-mono text-xs ${LEVEL_STYLES[level]}`}>
+            {level}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Skills() {
   return (
@@ -38,22 +72,7 @@ export default function Skills() {
             Back-end & Architecture (PHP/SQL)
           </h3>
 
-          <div className="space-y-3">
-            {BACKEND_SKILLS.map((skill) => (
-              <div key={skill.name} className="font-mono text-sm">
-                <div className="flex justify-between gap-3 mb-1">
-                  <span className="text-lab-text">{skill.name}</span>
-                  <span className="text-lab-terminal">{skill.percentage}%</span>
-                </div>
-                <div className="progress-container h-2">
-                  <div
-                    className="progress-fill"
-                    style={{ width: `${skill.percentage}%` }}
-                  ></div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <SkillList skills={BACKEND_SKILLS} />
         </div>
 
         {/* Front-end / UI */}
@@ -63,22 +82,7 @@ export default function Skills() {
             Front-end & Interface (JS/React)
           </h3>
 
-          <div className="space-y-3">
-            {FRONTEND_SKILLS.map((skill) => (
-              <div key={skill.name} className="font-mono text-sm">
-                <div className="flex justify-between gap-3 mb-1">
-                  <span className="text-lab-text">{skill.name}</span>
-                  <span className="text-lab-cyan">{skill.percentage}%</span>
-                </div>
-                <div className="progress-container h-2">
-                  <div
-                    className="progress-fill"
-                    style={{ width: `${skill.percentage}%` }}
-                  ></div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <SkillList skills={FRONTEND_SKILLS} />
         </div>
 
         {/* Outils et Ops */}
