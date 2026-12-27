@@ -12,11 +12,11 @@ export default function Welcome() {
 
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-tight md:leading-snug">
           <span className="glow-text-primary block sm:tracking-wider">Développeur Full Stack</span>
-          <span className="text-lab-muted text-base sm:text-xl md:text-3xl font-mono block mt-4">// Jonathan Jeanniard — Concepteur Développeur d&apos;Applications en formation</span>
+          <span className="text-lab-muted text-base sm:text-xl md:text-3xl font-mono block mt-4">{"// Jonathan Jeanniard — Concepteur Développeur d'Applications en formation"}</span>
         </h1>
 
         <p className="mt-6 md:mt-8 text-base md:text-lg text-lab-text max-w-2xl mx-auto">
-          Curieux et autodidacte, je suis développeur Full Stack (C# / .NET, PHP / Symfony, JavaScript / React), avec une approche orientée qualité, sécurité et performance. Mon parcours, de technicien réseau à développeur, me confère une vision globale de l'écosystème IT. Je cherche à comprendre avant de coder et à faire simple avant de faire compliqué.
+          Curieux et autodidacte, je suis développeur Full Stack (C# / .NET, PHP / Symfony, JavaScript / React), avec une approche orientée qualité, sécurité et performance. Mon parcours, de technicien réseau à développeur, me confère une vision globale de l&apos;écosystème IT. Je cherche à comprendre avant de coder et à faire simple avant de faire compliqué.
         </p>
 
         <div className="mt-10 glass-panel border border-lab-terminal/60 rounded-sm p-4 md:p-6 text-left max-w-2xl mx-auto">

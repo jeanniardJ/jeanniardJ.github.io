@@ -2,15 +2,23 @@
 
 Bienvenue sur le dépôt de mon portfolio ! Vous pouvez explorer mes projets, compétences et en savoir plus sur moi.
 
-## 💻 Technologies Utilisées sur ce projet (la base est du Jekyll)
+## 💻 Technologies utilisées
 
-- HTML/CSS
-- JavaScript
-- Bootstrap
-- jQuery
-- Jekyll
-- Ruby
-- React
+- Next.js 16 (export statique)
+- React 19 et TypeScript
+- Tailwind CSS 4
+- GitHub Pages
+
+## 🛠️ Développement
+
+```bash
+npm install
+npm run dev      # serveur local sur http://localhost:3000
+npm run lint     # vérification du code
+npm run deploy   # génère le site et le publie sur la branche gh-pages
+```
+
+Pousser sur `master` ne met pas le site en ligne : il faut lancer `npm run deploy`.
 
 ## 📱 Contact
 

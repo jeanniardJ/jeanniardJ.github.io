@@ -17,7 +17,7 @@ interface GitHubRepo {
 const DEMO_PROJECTS: GitHubRepo[] = [
   {
     name: 'jja_dev_lab',
-    description: 'Symfony 7 Lab - Full Stack Development Environment',
+    description: 'Laboratoire Symfony 7 : environnement de développement full stack',
     html_url: 'https://github.com/jeanniardJ/jja_dev_lab',
     language: 'PHP',
     archived: false,
@@ -27,7 +27,7 @@ const DEMO_PROJECTS: GitHubRepo[] = [
   },
   {
     name: 'jeanniardJ.github.io',
-    description: 'Portfolio React / TypeScript with Tailwind CSS',
+    description: 'Portfolio en React / TypeScript avec Tailwind CSS',
     html_url: 'https://github.com/jeanniardJ/jeanniardJ.github.io',
     language: 'TypeScript',
     archived: false,
@@ -37,7 +37,7 @@ const DEMO_PROJECTS: GitHubRepo[] = [
   },
   {
     name: 'JJA_DEV_LABS',
-    description: 'Advanced development labs and experiments',
+    description: 'Expérimentations et travaux de développement',
     html_url: 'https://github.com/jeanniardJ/JJA_DEV_LABS',
     language: 'PHP',
     archived: false,
@@ -163,7 +163,7 @@ export default function Projects() {
         <div className="text-center p-10 glass-panel border border-lab-border rounded-sm">
           <div className="text-lab-terminal font-mono text-xl animate-pulse flex items-center justify-center gap-3">
             <Loader2 className="w-5 h-5 animate-spin" />
-            FETCHING_GH_DATA...
+            CHARGEMENT...
           </div>
           <p className="text-lab-muted text-sm mt-3">
             Chargement des dépôts publics depuis github.com/jeanniardJ
@@ -188,7 +188,7 @@ export default function Projects() {
       <div className="space-y-6">
         {projects.length === 0 ? (
           <div className="text-center p-10 glass-panel border border-lab-border rounded-sm">
-            <p className="text-lab-muted font-mono">EMPTY_PROJECT_LIST</p>
+            <p className="text-lab-muted font-mono">Aucun dépôt public pour le moment</p>
           </div>
         ) : (
           projects.map((project) => (
@@ -203,7 +203,7 @@ export default function Projects() {
                     <span className="min-w-0 break-words">{project.name}</span>
                   </h3>
                   <p className="text-lab-text text-sm mb-3">
-                    {project.description || 'No description available'}
+                    {project.description || 'Pas encore de description'}
                   </p>
                   <div className="flex flex-wrap gap-2 items-center">
                     {project.language && (
@@ -237,7 +237,7 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 className="mt-4 flex sm:inline-flex items-center justify-center min-h-11 px-4 py-2 bg-lab-primary text-black font-mono text-xs font-bold hover:bg-lab-cyan transition-colors rounded-sm"
               >
-                VISIT_REPO
+                VOIR LE DÉPÔT
               </a>
             </div>
           ))

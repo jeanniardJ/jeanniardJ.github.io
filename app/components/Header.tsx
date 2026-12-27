@@ -55,7 +55,7 @@ export default function Header() {
         aria-current={activeSection === id ? 'location' : undefined}
         className={`hover:text-lab-primary transition-colors flex items-center gap-2 group ${linkClassName}`}
       >
-        <span className={`transition-colors ${activeSection === id ? 'text-lab-cyan' : 'text-lab-muted lg:text-lab-border group-hover:text-lab-cyan'}`}>
+        <span className={`transition-colors ${activeSection === id ? 'text-lab-cyan' : 'text-lab-muted group-hover:text-lab-cyan'}`}>
           {String(index).padStart(2, '0')}.
         </span>
         {label}

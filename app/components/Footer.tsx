@@ -15,7 +15,7 @@ export default function Footer() {
           <a href="https://linkedin.com/in/jonathan-jeanniard" target="_blank" rel="noreferrer" className="text-lab-muted hover:text-white transition-colors flex items-center gap-2 min-h-11">LINKEDIN_PROFILE</a>
         </div>
       </div>
-      <div className="text-center mt-6 text-[10px] text-lab-border font-mono">// EXECUTION TIME: <span id="execution-time">0.000</span>s // VERSION: V4.2</div>
+      <div className="text-center mt-6 text-[10px] text-lab-muted font-mono">{'// VERSION: V4.2'}</div>
     </footer>
   );
 }
