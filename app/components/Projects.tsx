@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Code2, Loader2, Github } from 'lucide-react';
+import { FEATURED_PROJECTS } from '../data/featuredProjects';
 
 interface GitHubRepo {
   name: string;
@@ -67,7 +68,7 @@ function getLanguageColor(language: string | null): string {
 
 async function fetchGitHubProjects(retries = 3): Promise<GitHubRepo[]> {
   const GITHUB_USERNAME = 'jeanniardJ';
-  const API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=10`;
+  const API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=20`;
 
   for (let attempt = 0; attempt < retries; attempt++) {
     try {
@@ -105,6 +106,12 @@ interface LoadedProjects {
   cached: boolean;
 }
 
+// Les projets phares ont déjà leur fiche au-dessus de la liste
+function selectRepos(repos: GitHubRepo[]): GitHubRepo[] {
+  const featuredUrls = FEATURED_PROJECTS.map((project) => project.repoUrl?.toLowerCase());
+  return repos.filter((repo) => !featuredUrls.includes(repo.html_url.toLowerCase())).slice(0, DISPLAY_LIMIT);
+}
+
 function readCache(): GitHubRepo[] | null {
   try {
     const parsed = JSON.parse(localStorage.getItem(CACHE_KEY) ?? 'null');
@@ -121,12 +128,12 @@ function readCache(): GitHubRepo[] | null {
 export async function loadProjects(): Promise<LoadedProjects> {
   const cachedData = readCache();
   if (cachedData) {
-    return { projects: cachedData.slice(0, DISPLAY_LIMIT), source: 'github', cached: true };
+    return { projects: selectRepos(cachedData), source: 'github', cached: true };
   }
 
   const data = await fetchGitHubProjects();
   if (data === DEMO_PROJECTS) {
-    return { projects: DEMO_PROJECTS.slice(0, DISPLAY_LIMIT), source: 'demo', cached: false };
+    return { projects: selectRepos(DEMO_PROJECTS), source: 'demo', cached: false };
   }
 
   const filtered = data.filter((p) => !p.archived && !p.fork);
@@ -135,7 +142,7 @@ export async function loadProjects(): Promise<LoadedProjects> {
   } catch {
     // ignore storage errors (quota, private mode)
   }
-  return { projects: filtered.slice(0, DISPLAY_LIMIT), source: 'github', cached: false };
+  return { projects: selectRepos(filtered), source: 'github', cached: false };
 }
 
 export default function Projects() {
@@ -155,10 +162,10 @@ export default function Projects() {
 
   if (loading) {
     return (
-      <section id="projects" className="mb-16 md:mb-24">
+      <section id="repos" className="mb-16 md:mb-24">
         <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-lab-primary border-b border-lab-primary/50 pb-4 mb-6 md:mb-10 flex items-center gap-3">
           <Code2 className="shrink-0 w-6 h-6 md:w-8 md:h-8 text-lab-cyan" />
-          <span className="glow-text-primary">RÉPERTOIRE DE PROJETS (SYSTEMS)</span>
+          <span className="glow-text-primary">AUTRES DÉPÔTS GITHUB</span>
         </h2>
         <div className="text-center p-10 glass-panel border border-lab-border rounded-sm">
           <div className="text-lab-terminal font-mono text-xl animate-pulse flex items-center justify-center gap-3">
@@ -174,10 +181,10 @@ export default function Projects() {
   }
 
   return (
-    <section id="projects" className="mb-16 md:mb-24">
+    <section id="repos" className="mb-16 md:mb-24">
       <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-lab-primary border-b border-lab-primary/50 pb-4 mb-6 md:mb-10 flex items-center gap-3">
         <Code2 className="shrink-0 w-6 h-6 md:w-8 md:h-8 text-lab-cyan" />
-        <span className="glow-text-primary">RÉPERTOIRE DE PROJETS (SYSTEMS)</span>
+        <span className="glow-text-primary">AUTRES DÉPÔTS GITHUB</span>
         {cached && (
           <span className="ml-3 text-xs font-mono px-2 py-1 bg-lab-border/20 text-lab-muted rounded-sm">
             CACHED

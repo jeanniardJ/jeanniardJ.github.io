@@ -7,6 +7,7 @@ import Skills from "./components/Skills";
 import Formations from "./components/Formations";
 import Methodology from "./components/Methodology";
 import SoftSkills from "./components/SoftSkills";
+import FeaturedProjects from "./components/FeaturedProjects";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 
@@ -21,6 +22,7 @@ export default function Home() {
         <Skills />
         <Methodology />
         <SoftSkills />
+        <FeaturedProjects />
         <Projects />
         <Contact />
       </main>

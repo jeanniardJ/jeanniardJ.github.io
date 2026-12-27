@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { FORMATIONS } from './Formations';
+import { FEATURED_PROJECTS } from '../data/featuredProjects';
 import { loadProjects } from './Projects';
 import { BACKEND_SKILLS, DEVOPS_TOOLS, FRONTEND_SKILLS } from './Skills';
 import MatrixRain from './MatrixRain';
@@ -15,7 +16,7 @@ const HELP = [
   ['whoami', 'qui suis-je ?'],
   ['skills', 'mes compétences'],
   ['formations', 'mon parcours'],
-  ['projets', 'mes dépôts GitHub'],
+  ['projets', 'mes réalisations'],
   ['stage', 'ce que je recherche'],
   ['contact', 'me joindre'],
   ['goto <section>', 'aller à une section'],
@@ -125,7 +126,20 @@ export default function SecretTerminal({ onClose }: { onClose: () => void }) {
   };
 
   const showProjects = async () => {
-    print(<p className="text-lab-muted">Interrogation de GitHub...</p>);
+    print(
+      <>
+        <p className="text-lab-terminal">Projets phares</p>
+        <ul className="space-y-1">
+          {FEATURED_PROJECTS.map((project) => (
+            <li key={project.name}>
+              {project.repoUrl ? <ExternalLink href={project.repoUrl}>{project.name}</ExternalLink> : <span className="text-white">{project.name}</span>}
+              <span className="block text-lab-muted">{project.tagline}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    );
+    print(<p className="text-lab-muted">Autres dépôts, interrogation de GitHub...</p>);
     const { projects } = await loadProjects();
     print(
       projects.length === 0 ? (
