@@ -3,9 +3,9 @@ import { MailOpen, Send } from 'lucide-react';
 
 export default function Contact() {
   return (
-    <section id="contact" className="max-w-2xl mx-auto pt-16">
-      <h2 className="text-3xl font-bold text-lab-primary border-b border-lab-primary/50 pb-4 mb-10 flex items-center justify-center gap-3">
-        <MailOpen className="w-8 h-8 text-lab-cyan" />
+    <section id="contact" className="max-w-2xl mx-auto pt-4 md:pt-16">
+      <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-lab-primary border-b border-lab-primary/50 pb-4 mb-6 md:mb-10 flex items-center justify-center gap-3">
+        <MailOpen className="shrink-0 w-6 h-6 md:w-8 md:h-8 text-lab-cyan" />
         <span className="glow-text-primary">TRANSMIT_PACKET</span>
       </h2>
 
@@ -13,7 +13,7 @@ export default function Contact() {
         action="mailto:jonathan@jja-dev.fr"
         method="post"
         encType="text/plain"
-        className="glass-panel border border-lab-border p-8 rounded-sm space-y-6"
+        className="glass-panel border border-lab-border p-4 sm:p-8 rounded-sm space-y-6"
       >
         <div className="space-y-2">
           <label htmlFor="c-email" className="font-mono text-xs text-lab-primary block">
@@ -25,7 +25,7 @@ export default function Contact() {
             name="email"
             required
             placeholder=">> user@external-network.com"
-            className="w-full bg-black/50 border border-lab-border focus:border-lab-primary text-lab-terminal p-3 text-sm rounded-sm outline-none transition-colors"
+            className="w-full bg-black/50 border border-lab-border focus:border-lab-primary text-lab-terminal p-3 text-base md:text-sm rounded-sm outline-none transition-colors"
           />
         </div>
 
@@ -39,7 +39,7 @@ export default function Contact() {
             name="subject"
             required
             placeholder=">> INITIATE_CONTACT_QUERY"
-            className="w-full bg-black/50 border border-lab-border focus:border-lab-primary text-lab-terminal p-3 text-sm rounded-sm outline-none transition-colors"
+            className="w-full bg-black/50 border border-lab-border focus:border-lab-primary text-lab-terminal p-3 text-base md:text-sm rounded-sm outline-none transition-colors"
           />
         </div>
 
@@ -53,7 +53,7 @@ export default function Contact() {
             rows={6}
             required
             placeholder=">> Enter your full message payload here..."
-            className="w-full bg-black/50 border border-lab-border focus:border-lab-primary text-lab-terminal p-3 text-sm rounded-sm outline-none transition-colors resize-none"
+            className="w-full bg-black/50 border border-lab-border focus:border-lab-primary text-lab-terminal p-3 text-base md:text-sm rounded-sm outline-none transition-colors resize-none"
           ></textarea>
         </div>
 
@@ -65,7 +65,7 @@ export default function Contact() {
             <Send className="w-5 h-5" />
             EXECUTE TRANSMISSION
           </button>
-          <p className="text-center text-lab-muted font-mono text-[10px] mt-2">
+          <p className="text-center text-lab-muted font-mono text-xs mt-3">
             NOTE: L&apos;email sera envoyé à jonathan@jja-dev.fr via votre client email local.
           </p>
         </div>

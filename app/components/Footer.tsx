@@ -9,10 +9,10 @@ export default function Footer() {
           <div className="text-[10px] text-lab-muted font-mono mt-1">SYSTEM ONLINE // SECURE CONNECTION</div>
         </div>
 
-        <div className="flex items-center gap-6 text-xs font-mono">
-          <a href="mailto:jonathan@jja-dev.fr" className="text-lab-muted hover:text-lab-primary transition-colors flex items-center gap-2">CONTACT_SYSTEM</a>
-          <a href="https://github.com/jeanniardJ" target="_blank" rel="noreferrer" className="text-lab-muted hover:text-white transition-colors flex items-center gap-2">GITHUB_REPO</a>
-          <a href="https://linkedin.com/in/jonathan-jeanniard" target="_blank" rel="noreferrer" className="text-lab-muted hover:text-white transition-colors flex items-center gap-2">LINKEDIN_PROFILE</a>
+        <div className="flex flex-wrap justify-center gap-x-6 text-xs font-mono">
+          <a href="mailto:jonathan@jja-dev.fr" className="text-lab-muted hover:text-lab-primary transition-colors flex items-center gap-2 min-h-11">CONTACT_SYSTEM</a>
+          <a href="https://github.com/jeanniardJ" target="_blank" rel="noreferrer" className="text-lab-muted hover:text-white transition-colors flex items-center gap-2 min-h-11">GITHUB_REPO</a>
+          <a href="https://linkedin.com/in/jonathan-jeanniard" target="_blank" rel="noreferrer" className="text-lab-muted hover:text-white transition-colors flex items-center gap-2 min-h-11">LINKEDIN_PROFILE</a>
         </div>
       </div>
       <div className="text-center mt-6 text-[10px] text-lab-border font-mono">// EXECUTION TIME: <span id="execution-time">0.000</span>s // VERSION: V4.2</div>

@@ -169,9 +169,9 @@ export default function Projects() {
 
   if (loading) {
     return (
-      <section id="projects" className="mb-24">
-        <h2 className="text-3xl font-bold text-lab-primary border-b border-lab-primary/50 pb-4 mb-10 flex items-center gap-3">
-          <Code2 className="w-8 h-8 text-lab-cyan" />
+      <section id="projects" className="mb-16 md:mb-24">
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-lab-primary border-b border-lab-primary/50 pb-4 mb-6 md:mb-10 flex items-center gap-3">
+          <Code2 className="shrink-0 w-6 h-6 md:w-8 md:h-8 text-lab-cyan" />
           <span className="glow-text-primary">RÉPERTOIRE DE PROJETS (SYSTEMS)</span>
         </h2>
         <div className="text-center p-10 glass-panel border border-lab-border rounded-sm">
@@ -188,9 +188,9 @@ export default function Projects() {
   }
 
   return (
-    <section id="projects" className="mb-24">
-      <h2 className="text-3xl font-bold text-lab-primary border-b border-lab-primary/50 pb-4 mb-10 flex items-center gap-3">
-        <Code2 className="w-8 h-8 text-lab-cyan" />
+    <section id="projects" className="mb-16 md:mb-24">
+      <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-lab-primary border-b border-lab-primary/50 pb-4 mb-6 md:mb-10 flex items-center gap-3">
+        <Code2 className="shrink-0 w-6 h-6 md:w-8 md:h-8 text-lab-cyan" />
         <span className="glow-text-primary">RÉPERTOIRE DE PROJETS (SYSTEMS)</span>
         {cached && (
           <span className="ml-3 text-xs font-mono px-2 py-1 bg-lab-border/20 text-lab-muted rounded-sm">
@@ -208,13 +208,13 @@ export default function Projects() {
           projects.map((project) => (
             <div
               key={project.name}
-              className="glass-panel p-6 rounded-sm border border-lab-border hover:border-lab-primary/50 transition-colors"
+              className="glass-panel p-4 md:p-6 rounded-sm border border-lab-border hover:border-lab-primary/50 transition-colors"
             >
               <div className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold text-lab-primary mb-2 flex items-center gap-2">
-                    <Github className="w-5 h-5" />
-                    {project.name}
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-lg md:text-xl font-bold text-lab-primary mb-2 flex items-center gap-2 min-w-0">
+                    <Github className="w-5 h-5 shrink-0" />
+                    <span className="min-w-0 break-words">{project.name}</span>
                   </h3>
                   <p className="text-lab-text text-sm mb-3">
                     {project.description || 'No description available'}
@@ -249,7 +249,7 @@ export default function Projects() {
                 href={project.html_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-block px-4 py-2 bg-lab-primary text-black font-mono text-xs font-bold hover:bg-lab-cyan transition-colors rounded-sm"
+                className="mt-4 flex sm:inline-flex items-center justify-center min-h-11 px-4 py-2 bg-lab-primary text-black font-mono text-xs font-bold hover:bg-lab-cyan transition-colors rounded-sm"
               >
                 VISIT_REPO
               </a>

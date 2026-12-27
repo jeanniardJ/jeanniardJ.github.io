@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 px-4 max-w-7xl mx-auto relative z-10">
+      <main className="pt-24 pb-12 md:pb-20 px-4 max-w-7xl mx-auto relative z-10">
         <Welcome />
         <Metrics />
         <Formations />

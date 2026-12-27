@@ -66,6 +66,11 @@
     color: var(--color-lab-text);
     @apply antialiased;
   }
+
+  /* Évite que l'en-tête fixe masque le titre visé par une ancre */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
 }
 
 /* Scanline Overlay Effect */
