@@ -14,7 +14,7 @@
   --color-lab-terminal: #00ff88;
   --color-lab-danger: #ff3366;
   --color-lab-text: #cbd5e1;
-  --color-lab-muted: #64748b;
+  --color-lab-muted: #8b9bb0;
 
   --animate-blink: blink 1s step-end infinite;
   --animate-scanline: scanline 8s linear infinite;
@@ -65,6 +65,16 @@
     background-color: var(--color-lab-bg);
     color: var(--color-lab-text);
     @apply antialiased;
+  }
+
+  /* Bloque le défilement de la page derrière le terminal */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  /* Évite que l'en-tête fixe masque le titre visé par une ancre */
+  section[id] {
+    scroll-margin-top: 5rem;
   }
 }
 
