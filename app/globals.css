@@ -67,6 +67,11 @@
     @apply antialiased;
   }
 
+  /* Bloque le défilement de la page derrière le terminal */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   /* Évite que l'en-tête fixe masque le titre visé par une ancre */
   section[id] {
     scroll-margin-top: 5rem;

@@ -99,6 +99,45 @@ async function fetchGitHubProjects(retries = 3): Promise<GitHubRepo[]> {
   return DEMO_PROJECTS;
 }
 
+interface LoadedProjects {
+  projects: GitHubRepo[];
+  source: 'github' | 'demo';
+  cached: boolean;
+}
+
+function readCache(): GitHubRepo[] | null {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CACHE_KEY) ?? 'null');
+    if (parsed?.ts && Array.isArray(parsed.data) && Date.now() - parsed.ts < CACHE_TTL) {
+      return parsed.data;
+    }
+  } catch {
+    // ignore storage and parse errors, then fetch
+  }
+  return null;
+}
+
+// Shared by the projects section and the hidden terminal
+export async function loadProjects(): Promise<LoadedProjects> {
+  const cachedData = readCache();
+  if (cachedData) {
+    return { projects: cachedData.slice(0, DISPLAY_LIMIT), source: 'github', cached: true };
+  }
+
+  const data = await fetchGitHubProjects();
+  if (data === DEMO_PROJECTS) {
+    return { projects: DEMO_PROJECTS.slice(0, DISPLAY_LIMIT), source: 'demo', cached: false };
+  }
+
+  const filtered = data.filter((p) => !p.archived && !p.fork);
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: filtered }));
+  } catch {
+    // ignore storage errors (quota, private mode)
+  }
+  return { projects: filtered.slice(0, DISPLAY_LIMIT), source: 'github', cached: false };
+}
+
 export default function Projects() {
   const [projects, setProjects] = useState<GitHubRepo[]>([]);
   const [loading, setLoading] = useState(true);
@@ -106,65 +145,12 @@ export default function Projects() {
   const [cached, setCached] = useState(false);
 
   useEffect(() => {
-    const loadProjects = async () => {
-      try {
-        // Try cache first (client-side only)
-        if (typeof window !== 'undefined' && window.localStorage) {
-          const raw = localStorage.getItem(CACHE_KEY);
-            if (raw) {
-            try {
-              const parsed = JSON.parse(raw);
-              if (parsed && parsed.ts && parsed.data) {
-                const age = Date.now() - parsed.ts;
-                if (age < CACHE_TTL && Array.isArray(parsed.data)) {
-                    setProjects(parsed.data.slice(0, DISPLAY_LIMIT));
-                    setSource('github');
-                    setCached(true);
-                    setLoading(false);
-                  return;
-                }
-              }
-            } catch (e) {
-              // ignore parse errors and continue to fetch
-            }
-          }
-        }
-
-        const data = await fetchGitHubProjects();
-
-        // If fetch failed and returned demo projects, keep demo
-        if (data === DEMO_PROJECTS) {
-            setProjects(DEMO_PROJECTS.slice(0, DISPLAY_LIMIT));
-            setSource('demo');
-            setCached(false);
-            setLoading(false);
-          return;
-        }
-
-        // Filter out archived/forks, then limit displayed count
-        const filtered = data.filter((p) => !p.archived && !p.fork);
-        const limited = filtered.slice(0, DISPLAY_LIMIT);
-        setProjects(limited);
-          setSource('github');
-          setCached(false);
-
-        // Save to cache
-        if (typeof window !== 'undefined' && window.localStorage) {
-          try {
-            localStorage.setItem(
-              CACHE_KEY,
-              JSON.stringify({ ts: Date.now(), data: filtered })
-            );
-          } catch (e) {
-            // ignore storage errors (quota, private mode)
-          }
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadProjects();
+    loadProjects().then((result) => {
+      setProjects(result.projects);
+      setSource(result.source);
+      setCached(result.cached);
+      setLoading(false);
+    });
   }, []);
 
   if (loading) {
